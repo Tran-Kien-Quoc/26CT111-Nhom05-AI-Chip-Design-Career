@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ &amp; Thị trường — Semiconductor &amp; AI Chip Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-base': '#0b0f19',
+            'bg-card': '#131b2e',
+            'bg-elevated': '#18223a',
+            'neon': '#00f3ff',
+            'text-primary': '#f1f5f9',
+            'text-secondary': '#94a3b8',
+            'text-muted': '#64748b'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-elevated: #18223a;
+      --neon-cyan: #00f3ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f19;
+      background-image:
+        linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      margin: 0;
+    }
+
+    .neon-card {
+      background-color: #131b2e;
+      border: 1px solid rgba(0, 243, 255, 0.22);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .neon-card:hover {
+      border-color: rgba(0, 243, 255, 0.7);
+      box-shadow: 0 0 24px rgba(0, 243, 255, 0.12);
+    }
+
+    .neon-glow-text {
+      text-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
+    }
+
+    .chip-block {
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .chip-block.is-active,
+    .chip-block:hover {
+      border-color: #00f3ff;
+      background-color: rgba(0, 243, 255, 0.12);
+    }
+
+    .nav-link-active {
+      color: #00f3ff;
+      background-color: rgba(0, 243, 255, 0.1);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-[#0b0f19] text-[#f1f5f9] antialiased selection:bg-[#00f3ff]/20 selection:text-[#00f3ff]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Fixed Top Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#00f3ff]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-[#131b2e] border border-[#00f3ff]/50 flex items-center justify-center group-hover:border-[#00f3ff] transition-colors">
+            <svg class="w-5 h-5 text-[#00f3ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-sm tracking-wide text-[#f1f5f9] leading-tight">AI CHIP CAREER</span>
+            <span class="font-mono text-[11px] text-[#00f3ff] leading-tight">LHU · NHÓM 05</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-2">
+          <a href="index.html" aria-current="page" class="nav-link-active px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+            Trang chủ &amp; Thị trường
+          </a>
+          <a href="ky-thuat.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Kỹ thuật &amp; Công cụ
+          </a>
+          <a href="lo-trinh.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Lộ trình &amp; Môn học LHU
+          </a>
+          <a href="trac-nghiem.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Test độ hợp nghề
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg bg-[#131b2e] border border-[#00f3ff]/30 text-[#00f3ff] hover:bg-[#18223a] transition-colors">
+          <span class="sr-only">Mở menu điều hướng</span>
+          <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#00f3ff]/20 bg-[#0b0f19]/95 px-4 py-3 space-y-1.5">
+      <a href="index.html" aria-current="page" class="nav-link-active block px-3.5 py-2.5 rounded-lg text-sm font-medium">
+        Trang chủ &amp; Thị trường
+      </a>
+      <a href="ky-thuat.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Kỹ thuật &amp; Công cụ
+      </a>
+      <a href="lo-trinh.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Lộ trình &amp; Môn học LHU
+      </a>
+      <a href="trac-nghiem.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Test độ hợp nghề
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- 1. Hero Banner -->
+      <section aria-labelledby="hero-title" class="neon-card rounded-2xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b0f19] border border-[#00f3ff]/40 text-xs font-mono text-[#00f3ff]">
+              <span class="w-2 h-2 rounded-full bg-[#00f3ff] shrink-0"></span>
+              <span>Đồ án Nhập môn CNTT (111106) - Lớp 26CT111 - Nhóm 05 - Đại học Lạc Hồng</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 id="hero-title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#f1f5f9] text-balance leading-tight">
+                Semiconductor &amp; AI Chip Design Engineer
+              </h1>
+              <p class="font-display text-lg sm:text-xl font-medium text-[#00f3ff] neon-glow-text">
+                Kỹ sư Thiết kế Vi mạch &amp; Chip AI
+              </p>
+            </div>
+
+            <p class="text-[#94a3b8] text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
+              Kiến tạo bộ não phần cứng cho kỷ nguyên trí tuệ nhân tạo: từ thiết kế kiến trúc số (RTL), mô phỏng kiểm thử (Verification) đến tối ưu vật lý trên tiến trình bán dẫn tiên tiến.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="lo-trinh.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#00f3ff] text-[#0b0f19] font-semibold text-sm hover:bg-[#33f6ff] transition-colors">
+                <span>Xem lộ trình &amp; môn học LHU</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <a href="trac-nghiem.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/50 text-[#00f3ff] font-semibold text-sm hover:bg-[#00f3ff]/10 transition-colors">
+                <span>Test độ hợp nghề</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Silicon Die Diagram -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#0b0f19] border border-[#00f3ff]/30 rounded-xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#00f3ff]/15 pb-3">
+                <span class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider">AI SoC Architecture · 3nm</span>
+                <span class="font-mono text-[11px] text-[#94a3b8]">Chọn khối để xem vai trò</span>
+              </div>
+
+              <!-- 2x2 Interactive Chip Blocks -->
+              <div class="grid grid-cols-2 gap-3" role="tablist" aria-label="Kiến trúc khối Chip AI">
+                <button type="button" data-chip="npu" class="chip-block is-active text-left p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/30">
+                  <div class="font-mono text-xs text-[#00f3ff] mb-1">01 · NPU CORE</div>
+                  <div class="font-display font-semibold text-sm text-[#f1f5f9]">Tensor Array</div>
+                  <div class="text-xs text-[#94a3b8] mt-0.5">Tính toán ma trận AI</div>
+                </button>
+
+                <button type="button" data-chip="hbm" class="chip-block text-left p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25">
+                  <div class="font-mono text-xs text-[#00f3ff] mb-1">02 · MEMORY</div>
+                  <div class="font-display font-semibold text-sm text-[#f1f5f9]">HBM3e Controller</div>
+                  <div class="text-xs text-[#94a3b8] mt-0.5">Băng thông siêu cao</div>
+                </button>
+
+                <button type="button" data-chip="noc" class="chip-block text-left p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25">
+                  <div class="font-mono text-xs text-[#00f3ff] mb-1">03 · FABRIC</div>
+                  <div class="font-display font-semibold text-[13px] sm:text-sm text-[#f1f5f9]">NoC Interconnect</div>
+                  <div class="text-xs text-[#94a3b8] mt-0.5">Kết nối nội bộ SoC</div>
+                </button>
+
+                <button type="button" data-chip="pcie" class="chip-block text-left p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25">
+                  <div class="font-mono text-xs text-[#00f3ff] mb-1">04 · HIGH-SPEED I/O</div>
+                  <div class="font-display font-semibold text-sm text-[#f1f5f9]">PCIe Gen6 PHY</div>
+                  <div class="text-xs text-[#94a3b8] mt-0.5">Giao tiếp ngoại vi</div>
+                </button>
+              </div>
+
+              <!-- Live Spec Readout -->
+              <div id="chip-readout" class="bg-[#131b2e] border border-[#00f3ff]/20 rounded-lg p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span id="chip-readout-title" class="font-mono text-xs font-semibold text-[#00f3ff]">NPU CORE · RTL &amp; Architecture</span>
+                  <span id="chip-readout-tag" class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#00f3ff]/10 text-[#00f3ff]">SystemVerilog</span>
+                </div>
+                <p id="chip-readout-desc" class="text-xs text-[#94a3b8] leading-relaxed">
+                  Kỹ sư thiết kế các bộ nhân-cộng ma trận (MAC) song song phục vụ huấn luyện và suy luận mô hình AI với hiệu suất cao trên mỗi Watt điện.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Hai thẻ thống kê nổi bật về chỉ số tăng trưởng -->
+      <section aria-labelledby="growth-heading" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 id="growth-heading" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
+              Chỉ số tăng trưởng &amp; Nhu cầu nhân lực
+            </h2>
+            <p class="text-sm text-[#94a3b8] mt-1">
+              Dữ liệu mở rộng quy mô ngành thiết kế vi mạch tại Việt Nam giai đoạn 2026 – 2030.
+            </p>
+          </div>
+          <span class="font-mono text-xs text-[#00f3ff] px-3 py-1 rounded-md bg-[#131b2e] border border-[#00f3ff]/30 self-start sm:self-auto">
+            CẬP NHẬT 2026
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Stat Card 1: YoY Job Growth -->
+          <article class="neon-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#00f3ff] bg-[#00f3ff]/10 border border-[#00f3ff]/30 px-2.5 py-1 rounded-md">
+                  YoY Job Growth
+                </span>
+                <svg class="w-6 h-6 text-[#00f3ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+
+              <div class="flex items-baseline gap-3 tabular-nums">
+                <span class="font-display text-4xl sm:text-5xl font-bold text-[#f1f5f9]">700</span>
+                <span class="font-mono text-xl text-[#00f3ff]">→ 800</span>
+                <span class="text-sm font-medium text-[#94a3b8]">kỹ sư</span>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold text-[#f1f5f9]">
+                Mở rộng nhân sự R&amp;D bán dẫn tại Việt Nam
+              </h3>
+              <p class="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+                Marvell Việt Nam tăng lên <strong class="text-[#f1f5f9] font-semibold">700 kỹ sư năm 2026</strong>, hướng tới <strong class="text-[#00f3ff] font-semibold">800 kỹ sư năm 2027</strong>, tập trung vào thiết kế chip tốc độ cao và hạ tầng AI/Data Center.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#00f3ff]/15 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono tabular-nums">
+                <span class="text-[#94a3b8]">2026: 700 kỹ sư</span>
+                <span class="text-[#00f3ff]">Mục tiêu 2027: 800 (+14.3%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#0b0f19] overflow-hidden border border-[#00f3ff]/20">
+                <div class="h-full bg-[#00f3ff] rounded-full" style="width: 87.5%;"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stat Card 2: Mục tiêu nhân lực quốc gia -->
+          <article class="neon-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#00f3ff] bg-[#00f3ff]/10 border border-[#00f3ff]/30 px-2.5 py-1 rounded-md">
+                  Mục tiêu nhân lực quốc gia
+                </span>
+                <svg class="w-6 h-6 text-[#00f3ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 tabular-nums">
+                <div>
+                  <span class="font-display text-4xl sm:text-5xl font-bold text-[#f1f5f9]">50.000</span>
+                  <span class="text-sm font-medium text-[#94a3b8] ml-1">nhân lực</span>
+                </div>
+                <span class="text-[#00f3ff] font-mono text-lg">/</span>
+                <div>
+                  <span class="font-display text-3xl sm:text-4xl font-bold text-[#00f3ff]">15.000</span>
+                  <span class="text-sm font-medium text-[#94a3b8] ml-1">kỹ sư thiết kế</span>
+                </div>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold text-[#f1f5f9]">
+                Chiến lược phát triển ngành công nghiệp bán dẫn đến 2030
+              </h3>
+              <p class="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+                Đào tạo <strong class="text-[#f1f5f9] font-semibold">50.000 nhân lực bán dẫn</strong>, trong đó có <strong class="text-[#00f3ff] font-semibold">15.000 kỹ sư thiết kế vi mạch đến năm 2030</strong>, đưa Việt Nam thành trung tâm nhân lực thiết kế chip toàn cầu.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#00f3ff]/15 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono tabular-nums">
+                <span class="text-[#94a3b8]">Khối Thiết kế vi mạch (IC Design)</span>
+                <span class="text-[#00f3ff]">30% tổng mục tiêu (15.000 / 50.000)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#0b0f19] overflow-hidden border border-[#00f3ff]/20">
+                <div class="h-full bg-[#00f3ff] rounded-full" style="width: 30%;"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Bảng mức lương tham khảo cập nhật năm 2026 -->
+      <section aria-labelledby="salary-heading" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 id="salary-heading" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
+              Bảng mức lương tham khảo cập nhật năm 2026
+            </h2>
+            <p class="text-sm text-[#94a3b8] mt-1">
+              Mức thu nhập cạnh tranh hàng đầu trong khối ngành công nghệ cao tại Việt Nam và Hoa Kỳ.
+            </p>
+          </div>
+
+          <!-- Interactive Region Filter -->
+          <div class="inline-flex p-1 rounded-xl bg-[#131b2e] border border-[#00f3ff]/25 self-start md:self-auto" role="group" aria-label="Lọc thị trường mức lương">
+            <button type="button" data-filter="all" class="salary-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#00f3ff] text-[#0b0f19] transition-colors">
+              Tất cả
+            </button>
+            <button type="button" data-filter="vn" class="salary-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#94a3b8] hover:text-[#f1f5f9] transition-colors">
+              Việt Nam
+            </button>
+            <button type="button" data-filter="us" class="salary-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#94a3b8] hover:text-[#f1f5f9] transition-colors">
+              Thị trường Mỹ
+            </button>
+          </div>
+        </div>
+
+        <div class="neon-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#18223a] border-b border-[#00f3ff]/25">
+                  <th scope="col" class="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-[#00f3ff]">Cấp bậc / Thị trường</th>
+                  <th scope="col" class="hidden sm:table-cell py-4 px-6 font-mono text-xs uppercase tracking-wider text-[#00f3ff]">Kinh nghiệm &amp; Phạm vi công việc</th>
+                  <th scope="col" class="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-[#00f3ff] text-right">Mức thu nhập (2026)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#00f3ff]/15 text-sm sm:text-base">
+                <tr data-region="vn" class="salary-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6">
+                    <div class="flex items-center gap-2.5 font-display font-semibold text-[#f1f5f9]">
+                      <span class="w-2 h-2 rounded-full bg-[#00f3ff]/70 shrink-0"></span>
+                      <span>Fresher VN</span>
+                    </div>
+                    <p class="sm:hidden text-xs text-[#94a3b8] mt-1 pl-4">0 – 1 năm · Thiết kế khối RTL cơ bản</p>
+                  </td>
+                  <td class="hidden sm:table-cell py-4 px-6 text-[#94a3b8]">
+                    0 – 1 năm · Thiết kế khối RTL cơ bản, viết testbench kiểm thử
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-right font-mono font-semibold text-[#00f3ff] tabular-nums whitespace-nowrap text-xs sm:text-base">
+                    15 - 25 triệu VNĐ/tháng
+                  </td>
+                </tr>
+
+                <tr data-region="vn" class="salary-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6">
+                    <div class="flex items-center gap-2.5 font-display font-semibold text-[#f1f5f9]">
+                      <span class="w-2 h-2 rounded-full bg-[#00f3ff]/85 shrink-0"></span>
+                      <span>Junior-Mid VN</span>
+                    </div>
+                    <p class="sm:hidden text-xs text-[#94a3b8] mt-1 pl-4">2 – 4 năm · Thiết kế phân hệ SoC, UVM</p>
+                  </td>
+                  <td class="hidden sm:table-cell py-4 px-6 text-[#94a3b8]">
+                    2 – 4 năm · Thiết kế phân hệ SoC, UVM Verification, Physical Design
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-right font-mono font-semibold text-[#00f3ff] tabular-nums whitespace-nowrap text-xs sm:text-base">
+                    30 - 50 triệu VNĐ/tháng
+                  </td>
+                </tr>
+
+                <tr data-region="vn" class="salary-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6">
+                    <div class="flex items-center gap-2.5 font-display font-semibold text-[#f1f5f9]">
+                      <span class="w-2 h-2 rounded-full bg-[#00f3ff] shrink-0"></span>
+                      <span>Senior VN</span>
+                    </div>
+                    <p class="sm:hidden text-xs text-[#94a3b8] mt-1 pl-4">5+ năm · Kiến trúc sư chip AI, tape-out</p>
+                  </td>
+                  <td class="hidden sm:table-cell py-4 px-6 text-[#94a3b8]">
+                    5+ năm · Kiến trúc sư chip AI, tối ưu Timing/Power, dẫn dắt tape-out
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-right font-mono font-semibold text-[#00f3ff] tabular-nums whitespace-nowrap text-xs sm:text-base">
+                    60 - 120 triệu VNĐ/tháng
+                  </td>
+                </tr>
+
+                <tr data-region="us" class="salary-row bg-[#0b0f19]/40 hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6">
+                    <div class="flex items-center gap-2.5 font-display font-semibold text-[#f1f5f9]">
+                      <span class="w-2 h-2 rounded-full bg-[#00f3ff] shrink-0"></span>
+                      <span>Trung vị tại Mỹ</span>
+                    </div>
+                    <p class="sm:hidden text-xs text-[#94a3b8] mt-1 pl-4">Thị trường Hoa Kỳ · Median Annual Pay</p>
+                  </td>
+                  <td class="hidden sm:table-cell py-4 px-6 text-[#94a3b8]">
+                    Thị trường Hoa Kỳ · Mức thu nhập trung vị (Median Annual Pay)
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-right font-mono font-bold text-[#00f3ff] tabular-nums whitespace-nowrap text-xs sm:text-base">
+                    150.000 - 155.020 USD/năm
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Khu vực "Khám phá các chuyên mục khác" -->
+      <section aria-labelledby="explore-heading" class="space-y-6">
+        <div>
+          <h2 id="explore-heading" class="font-display text-xl sm:text-3xl font-bold text-[#f1f5f9]">
+            Khám phá các chuyên mục khác
+          </h2>
+          <p class="text-sm text-[#94a3b8] mt-1 text-balance">
+            Tìm hiểu sâu hơn về công cụ thiết kế vi mạch, chương trình đào tạo tại LHU và đánh giá mức độ phù hợp của bạn.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1: ky-thuat.html -->
+          <a href="ky-thuat.html" class="neon-card rounded-2xl p-6 flex flex-col justify-between h-full group">
+            <div class="space-y-4">
+              <div class="w-11 h-11 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/40 flex items-center justify-center text-[#00f3ff] group-hover:border-[#00f3ff] transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-xl font-bold text-[#f1f5f9] group-hover:text-[#00f3ff] transition-colors">
+                  Kỹ thuật &amp; Công cụ
+                </h3>
+                <p class="text-sm text-[#94a3b8] leading-relaxed">
+                  Quy trình thiết kế từ RTL đến GDSII, ngôn ngữ Verilog/SystemVerilog và bộ công cụ EDA chuẩn công nghiệp.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#00f3ff]/15 flex items-center justify-between text-xs font-mono text-[#00f3ff]">
+              <span>ky-thuat.html</span>
+              <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                Xem chi tiết →
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 2: lo-trinh.html -->
+          <a href="lo-trinh.html" class="neon-card rounded-2xl p-6 flex flex-col justify-between h-full group">
+            <div class="space-y-4">
+              <div class="w-11 h-11 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/40 flex items-center justify-center text-[#00f3ff] group-hover:border-[#00f3ff] transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-xl font-bold text-[#f1f5f9] group-hover:text-[#00f3ff] transition-colors">
+                  Lộ trình &amp; Môn học LHU
+                </h3>
+                <p class="text-sm text-[#94a3b8] leading-relaxed">
+                  Bản đồ môn học nền tảng tại Khoa CNTT Đại học Lạc Hồng cùng định hướng đồ án và kỹ năng thực chiến.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#00f3ff]/15 flex items-center justify-between text-xs font-mono text-[#00f3ff]">
+              <span>lo-trinh.html</span>
+              <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                Xem chi tiết →
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 3: trac-nghiem.html -->
+          <a href="trac-nghiem.html" class="neon-card rounded-2xl p-6 flex flex-col justify-between h-full group">
+            <div class="space-y-4">
+              <div class="w-11 h-11 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/40 flex items-center justify-center text-[#00f3ff] group-hover:border-[#00f3ff] transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-xl font-bold text-[#f1f5f9] group-hover:text-[#00f3ff] transition-colors">
+                  Test độ hợp nghề
+                </h3>
+                <p class="text-sm text-[#94a3b8] leading-relaxed">
+                  Bài trắc nghiệm nhanh đánh giá tư duy logic số, khả năng lập trình phần cứng và mức độ phù hợp với nghề.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#00f3ff]/15 flex items-center justify-between text-xs font-mono text-[#00f3ff]">
+              <span>trac-nghiem.html</span>
+              <span class="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                Làm bài test →
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#00f3ff]/20 bg-[#0b0f19]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+      <p class="text-sm text-[#94a3b8]">
+        Sản phẩm số Nhóm 05 - Lớp 26CT111 - Khoa CNTT Đại học Lạc Hồng | GVHD: ThS. Nguyễn Minh Phúc
+      </p>
+    </div>
+  </footer>
+
+  <!-- Inline JavaScript -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose = document.getElementById('icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            iconOpen.classList.add('hidden');
+            iconClose.classList.remove('hidden');
+          } else {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          }
+        });
+      }
+
+      // 2. Interactive AI Chip Architecture Diagram
+      var chipData = {
+        npu: {
+          title: 'NPU CORE · RTL & Architecture',
+          tag: 'SystemVerilog',
+          desc: 'Kỹ sư thiết kế các bộ nhân-cộng ma trận (MAC) song song phục vụ huấn luyện và suy luận mô hình AI với hiệu suất cao trên mỗi Watt điện.'
+        },
+        hbm: {
+          title: 'MEMORY · HBM3e Controller',
+          tag: 'Verification · UVM',
+          desc: 'Thiết kế và kiểm thử bộ điều khiển bộ nhớ băng thông cao giúp truyền tải hàng terabyte dữ liệu mỗi giây cho các mô hình LLM.'
+        },
+        noc: {
+          title: 'FABRIC · Network-on-Chip',
+          tag: 'Timing & Arbitration',
+          desc: 'Xây dựng mạng lưới truyền thông nội bộ giảm độ trễ giữa hàng trăm nhân xử lý AI và bộ nhớ đệm trên cùng một đế silicon.'
+        },
+        pcie: {
+          title: 'HIGH-SPEED I/O · PCIe Gen6 PHY',
+          tag: 'Physical Design',
+          desc: 'Tối ưu bố cục mạch vật lý và toàn vẹn tín hiệu tốc độ cao để kết nối nhiều chip AI thành cụm siêu máy tính.'
+        }
+      };
+
+      var chipButtons = document.querySelectorAll('[data-chip]');
+      var readoutTitle = document.getElementById('chip-readout-title');
+      var readoutTag = document.getElementById('chip-readout-tag');
+      var readoutDesc = document.getElementById('chip-readout-desc');
+
+      chipButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-chip');
+          var info = chipData[key];
+          if (!info) return;
+
+          chipButtons.forEach(function (item) {
+            item.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+
+          if (readoutTitle) readoutTitle.textContent = info.title;
+          if (readoutTag) readoutTag.textContent = info.tag;
+          if (readoutDesc) readoutDesc.textContent = info.desc;
+        });
+      });
+
+      // 3. Salary Table Region Filter
+      var filterButtons = document.querySelectorAll('.salary-filter-btn');
+      var salaryRows = document.querySelectorAll('.salary-row');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove('bg-[#00f3ff]', 'text-[#0b0f19]');
+            b.classList.add('text-[#94a3b8]');
+          });
+          btn.classList.add('bg-[#00f3ff]', 'text-[#0b0f19]');
+          btn.classList.remove('text-[#94a3b8]');
+
+          salaryRows.forEach(function (row) {
+            var region = row.getAttribute('data-region');
+            if (filter === 'all' || region === filter) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
