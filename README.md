@@ -1,4 +1,4 @@
-[gemini-code-1796482101456.md](https://github.com/user-attachments/files/35913103/gemini-code-1796482101456.md)
+
 # 26CT111-Nhom05-AI-Chip-Design-Career
 Website tư vấn nghề nghiệp Kỹ sư Thiết kế Vi mạch &amp; Chip AI - Nhom 05 (Lop 26CT111 - LHU)
 # 🎓 Đồ Án Cuối Kỳ: Tư Vấn Nghề Kỹ Sư Thiết Kế Vi Mạch & Chip AI
