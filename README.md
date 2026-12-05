@@ -58,3 +58,25 @@ Website **AI Chip Career Guide** là sản phẩm số phục vụ tư vấn đ�
 4. SalaryExpert, *"Semiconductor Engineer Salary in Vietnam (2026),"* ERI, 17/11/2026. [Online]. Available: https://salaryexpert.com.
 5. Acceler8 Talent, *"Chip Design Engineer Salary in the US in 2026,"* 2026. [Online]. Available: https://acceler8talent.com.
 6. Mindpool USA, *"2026 AI Infrastructure and Semiconductor Salary Guide (U.S.),"* 2026. [Online]. Available: https://mindpoolusa.com.
+
+---
+
+##Prompt mẫu dùng chung cho thành viên:
+Tạo một trang web con bằng 1 file HTML duy nhất (tích hợp sẵn CSS bên trong) bằng tiếng Việt, đồng bộ hoàn toàn giao diện với trang chủ index.html của dự án "Semiconductor & AI Chip Design Engineer".
+• Bắt buộc giữ nguyên thiết kế: Nền tối #0b0f19, thẻ card #131b2e, màu nhấn xanh neon #00f3ff, thanh điều hướng (Navbar) trên cùng gồm đúng 4 link: index.html (Trang chủ & Thị trường), ky-thuat.html (Kỹ thuật & Công cụ), lo-trinh.html (Lộ trình & Môn học LHU), trac-nghiem.html (Test độ hợp nghề), và Footer ghi "Sản phẩm số Nhóm 05 - Lớp 26CT111 - Khoa CNTT Đại học Lạc Hồng | GVHD: ThS. Nguyễn Minh Phúc".
+• Tên file và nội dung cần tạo: [Điền phần riêng của từng bạn bên dưới]
+
+---
+
+Phần điền riêng cho Đoàn Trúc Như (ky-thuat.html):
+Tạo file ky-thuat.html (đánh dấu active trên Navbar). Nội dung gồm: (1) Sơ đồ 5 bước quy trình thiết kế chip AI (Kiến trúc hệ thống -> Thiết kế RTL -> Kiểm thử Verification -> Thiết kế vật lý -> Đúc chip Tape-out); (2) Thẻ giải thích bộ 3 chỉ số kỹ thuật PPA (Power - Performance - Area), TOPS và TOPS/Watt; (3) Danh sách công cụ & ngôn ngữ chuyên ngành (Verilog, SystemVerilog, VHDL, Python, C/C++, phần mềm Synopsys, Cadence).
+
+---
+
+Phần điền riêng cho Nguyễn Trần Gia Bảo (lo-trinh.html):
+Tạo file lo-trinh.html (đánh dấu active trên Navbar). Nội dung gồm: (1) Timeline lộ trình 4 năm từ sinh viên năm 1 đến kỹ sư thiết kế chip AI; (2) Bảng đối chiếu trực tiếp các môn học ngành CNTT tại Đại học Lạc Hồng (Nhập môn CNTT, Lập trình C/Python, Kiến trúc máy tính, Hệ điều hành, Trí tuệ nhân tạo) với kỹ năng nghề nghiệp và 5 trụ cột đào tạo chuẩn ABET.
+
+---
+
+Phần điền riêng cho Nguyễn Vũ Thiên Lâm (trac-nghiem.html):
+Tạo file trac-nghiem.html (đánh dấu active trên Navbar). Nội dung gồm: (1) Form trắc nghiệm 4 câu hỏi tương tác bằng JavaScript thuần giúp sinh viên tự chấm điểm mức độ phù hợp với nghề Thiết kế Chip AI; (2) Danh sách 6 nguồn tài liệu tham khảo uy tín chuẩn IEEE năm 2026 về thị trường và mức lương ngành vi mạch.
