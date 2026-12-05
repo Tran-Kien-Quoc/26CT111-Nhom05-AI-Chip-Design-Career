@@ -62,6 +62,7 @@ Website **AI Chip Career Guide** là sản phẩm số phục vụ tư vấn đ�
 ---
 
 ##Prompt mẫu dùng chung cho thành viên:
+---
 Tạo một trang web con bằng 1 file HTML duy nhất (tích hợp sẵn CSS bên trong) bằng tiếng Việt, đồng bộ hoàn toàn giao diện với trang chủ index.html của dự án "Semiconductor & AI Chip Design Engineer".
 • Bắt buộc giữ nguyên thiết kế: Nền tối #0b0f19, thẻ card #131b2e, màu nhấn xanh neon #00f3ff, thanh điều hướng (Navbar) trên cùng gồm đúng 4 link: index.html (Trang chủ & Thị trường), ky-thuat.html (Kỹ thuật & Công cụ), lo-trinh.html (Lộ trình & Môn học LHU), trac-nghiem.html (Test độ hợp nghề), và Footer ghi "Sản phẩm số Nhóm 05 - Lớp 26CT111 - Khoa CNTT Đại học Lạc Hồng | GVHD: ThS. Nguyễn Minh Phúc".
 • Tên file và nội dung cần tạo: [Điền phần riêng của từng bạn bên dưới]
