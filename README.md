@@ -30,14 +30,12 @@ Website **AI Chip Career Guide** là sản phẩm số phục vụ tư vấn đ�
 
 ### Bảng phân công chi tiết từng thành viên
 
-| STT | Thành viên | MSSV | File phụ trách trên Git | Nhiệm vụ cụ thể |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | **Trần Kiến Quốc** *(Nhóm trưởng)* | `126000492` | `index.html`, `README.md` | Dựng khung layout chung (Header/Menu/Footer), tạo repo, mời thành viên (`Collaborators`), code bảng mức lương 2026 & chỉ số thị trường (`CAGR`, `YoY`). |
-| 2 | **Đoàn Trúc Như** | `126000676` | `ky-thuat.html` | Thiết kế giao diện giải thích quy trình làm chip AI, bộ chỉ số kỹ thuật (`PPA`, `TOPS`, `TOPS/Watt`) và công cụ (`Verilog`, `Python`, `EDA`). |[gemini-code-1796481536054.md](https://github.com/user-attachments/files/35913039/gemini-code-1796481536054.md)
-
-
-| 3 | **Nguyễn Trần Gia Bảo** | `126000679` | `lo-trinh.html` | Thiết kế timeline lộ trình 4 năm đại học và bảng đối chiếu các học phần CNTT LHU với 5 trụ cột CTĐT chuẩn ABET. |
-| 4 | **Nguyễn Vũ Thiên Lâm** | `126000717` | `trac-nghiem.html` | Xây dựng form trắc nghiệm 4–5 câu hỏi tương tác tính điểm độ hợp nghề và trình bày danh mục 6 nguồn chuẩn IEEE. |
+| STT | Thành viên | MSSV | Nhánh làm việc (`Branch`) | File phụ trách | Nội dung chính |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Trần Kiến Quốc** *(Nhóm trưởng)* | `126000492` | `main` | `index.html`, `README.md` | Dựng khung layout chung, quản lý repo/merge nhánh, bảng lương 2026 & chỉ số thị trường (`CAGR`, `YoY`). |
+| 2 | **Đoàn Trúc Như** | `126000676` | `feature/ky-thuat-truc-nhu` | `ky-thuat.html` | Quy trình 5 bước làm chip AI, chỉ số kỹ thuật (`PPA`, `TOPS`, `TOPS/Watt`) & công cụ EDA. |
+| 3 | **Nguyễn Trần Gia Bảo** | `126000679` | `feature/lo-trinh-gia-bao` | `lo-trinh.html` | Timeline lộ trình 4 năm đại học & bảng đối chiếu môn học LHU với 5 trụ cột ABET. |
+| 4 | **Nguyễn Vũ Thiên Lâm** | `126000717` | `feature/trac-nghiem-thien-lam` | `trac-nghiem.html` | Form trắc nghiệm tương tác đánh giá độ hợp nghề & danh mục 6 nguồn chuẩn IEEE. |
 
 ---
 
