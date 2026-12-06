@@ -1,6 +1,9 @@
 
 # 26CT111-Nhom05-AI-Chip-Design-Career
 Website tư vấn nghề nghiệp Kỹ sư Thiết kế Vi mạch &amp; Chip AI - Nhom 05 (Lop 26CT111 - LHU)
+---
+https://chipdesign.infinityfree.io/index.html
+---
 # 🎓 Đồ Án Cuối Kỳ: Tư Vấn Nghề Kỹ Sư Thiết Kế Vi Mạch & Chip AI
 **Học phần:** Nhập môn Công nghệ Thông tin (`111106`) | **Lớp:** `26CT111` | **Nhóm:** `05`  
 **Giảng viên hướng dẫn:** ThS. Nguyễn Minh Phúc  
