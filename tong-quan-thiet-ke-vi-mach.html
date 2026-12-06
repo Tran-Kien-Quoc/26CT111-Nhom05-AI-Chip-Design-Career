@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Thiết kế Vi mạch (IC Design)</title>
+  <style>
+    .ic-guide-container {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 24px;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      line-height: 1.6;
+    }
+    .ic-guide-container h2 {
+      color: #0f172a;
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+    .ic-guide-container h2:first-child {
+      margin-top: 0;
+    }
+    .ic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .ic-table th, .ic-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ic-table th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .ic-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .ic-note {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      margin-bottom: 20px;
+    }
+    .ic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .ic-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .ic-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.05rem;
+      color: #1d4ed8;
+    }
+    .ic-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="ic-guide-container">
+  <h2>1. Quy trình thiết kế chip 5 bước</h2>
+  <table class="ic-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Bước</th>
+        <th style="width: 24%;">Mục tiêu</th>
+        <th>Nội dung cốt lõi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Kiến trúc hệ thống</strong></td>
+        <td>Lên kế hoạch tổng thể</td>
+        <td>Xác định chức năng, cấu trúc tổng thể, chi phí và định hướng hiệu năng sản phẩm.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Thiết kế RTL</strong></td>
+        <td>Viết mã phần cứng</td>
+        <td>Dùng Verilog/SystemVerilog mô tả mạch ở mức đăng ký truyền (xương sống thiết kế số).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Kiểm thử (Verification)</strong></td>
+        <td>Xác minh tính đúng đắn</td>
+        <td>Kiểm tra lỗi logic trước chế tạo, giúp giảm chi phí sửa lỗi hàng nghìn lần so với sau khi đúc.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Thiết kế vật lý</strong></td>
+        <td>Tạo bố cục silicon</td>
+        <td>Tổng hợp cổng logic &rarr; đặt vị trí &rarr; đi dây; tối ưu thời gian, công suất và diện tích.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Tape-out</strong></td>
+        <td>Gửi sản xuất</td>
+        <td>Hoàn tất kiểm tra, xuất file <strong>GDSII</strong> gửi nhà máy đúc chip (mốc quan trọng nhất).</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="ic-note">
+    <strong>Nguyên tắc cốt lõi:</strong> Đi từ <em>trừu tượng đến cụ thể</em> nhằm giảm thiểu rủi ro và chi phí phát triển.
+  </div>
+
+  <h2>2. Ba chỉ số kỹ thuật cốt lõi</h2>
+  <div class="ic-grid">
+    <div class="ic-card">
+      <h3>PPA (Bộ ba đánh đổi)</h3>
+      <ul>
+        <li><strong>Performance (Hiệu suất):</strong> Tốc độ xử lý, tần số hoạt động.</li>
+        <li><strong>Power (Công suất):</strong> Điện năng tiêu thụ, tản nhiệt, pin.</li>
+        <li><strong>Area (Diện tích):</strong> Kích thước silicon quyết định giá thành sản xuất.</li>
+      </ul>
+    </div>
+    <div class="ic-card">
+      <h3>TOPS (Sức mạnh AI)</h3>
+      <ul>
+        <li><strong>Định nghĩa:</strong> 1 nghìn tỷ phép tính/giây (Tera Operations Per Second).</li>
+        <li><strong>Ứng dụng:</strong> Đo hiệu năng NPU/TPU (chip AI hiện đại đạt từ vài trăm đến &gt;1.000 TOPS).</li>
+      </ul>
+    </div>
+    <div class="ic-card">
+      <h3>TOPS/Watt (Hiệu quả năng lượng)</h3>
+      <ul>
+        <li><strong>Ý nghĩa:</strong> Chỉ số quan trọng nhất của chip AI/Data Center.</li>
+        <li><strong>Giá trị:</strong> Càng cao càng tiết kiệm điện, giảm hàng triệu USD chi phí vận hành.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3. Ngôn ngữ & Công cụ EDA tiêu chuẩn</h2>
+  <table class="ic-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Nhóm</th>
+        <th style="width: 30%;">Công nghệ / Hãng</th>
+        <th>Vai trò chính</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="4"><strong>Ngôn ngữ thiết kế &amp; kiểm thử</strong></td>
+        <td><strong>SystemVerilog / Verilog</strong></td>
+        <td>Chuẩn thiết kế và kiểm thử hướng đối tượng chủ đạo hiện nay.</td>
+      </tr>
+      <tr>
+        <td><strong>VHDL</strong></td>
+        <td>Kiểu chặt chẽ, phổ biến tại châu Âu, hàng không, y tế, quốc phòng.</td>
+      </tr>
+      <tr>
+        <td><strong>Python</strong></td>
+        <td>Tự động hóa luồng thiết kế, viết script kiểm thử và phân tích dữ liệu.</td>
+      </tr>
+      <tr>
+        <td><strong>C / C++</strong></td>
+        <td>Mô hình hóa tham chiếu chức năng trước RTL, phát triển IP cấp cao.</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>Bộ công cụ EDA</strong></td>
+        <td><strong>Synopsys</strong></td>
+        <td>Design Compiler, VCS, IC Compiler II (tổng hợp, mô phỏng, vật lý).</td>
+      </tr>
+      <tr>
+        <td><strong>Cadence</strong></td>
+        <td>Xcelium, Innovus, Virtuoso (mô phỏng, bố trí vật lý, mạch tương tự).</td>
+      </tr>
+      <tr>
+        <td><strong>Siemens EDA</strong></td>
+        <td>Questa, ModelSim (mô phỏng &amp; kiểm thử, phổ biến trong đào tạo).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
