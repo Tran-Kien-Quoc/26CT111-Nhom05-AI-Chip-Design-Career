@@ -1,175 +1,363 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark scroll-smooth">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kỹ thuật &amp; Công cụ — Semiconductor &amp; AI Chip Design Engineer</title>
-  <script src="https://tailwindcss.com"></script>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #020617;
-      color: #f8fafc;
+      background-color: #060b19;
+      color: #f1f5f9;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
     }
-    .nav-link-active {
-      background: rgba(6, 182, 212, 0.15);
-      color: #22d3ee;
-      border: 1px solid rgba(34, 211, 238, 0.35);
+    a { text-decoration: none; color: inherit; }
+
+    /* Header & Menu đồng bộ 100% với 3 trang còn lại */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 11, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e293b;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10b981;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-text-top {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+      display: block;
+    }
+    .brand-text-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #10b981;
+      display: block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      transition: all 0.2s;
+    }
+    .nav-link:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .nav-link.active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 16px;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 15.5px;
+      color: #94a3b8;
+      max-width: 760px;
+      margin-bottom: 44px;
+    }
+    section { margin-bottom: 52px; }
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Bảng dữ liệu */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      background: #0d1426;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+    thead tr {
+      background: #111b33;
+      border-bottom: 1px solid #1e293b;
+    }
+    th {
+      padding: 14px 18px;
+      font-weight: 700;
+      color: #34d399;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td {
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(30, 41, 59, 0.35); }
+    .step-title { font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .step-goal { font-weight: 600; color: #38bdf8; white-space: nowrap; }
+    .group-cell {
+      font-weight: 700;
+      color: #ffffff;
+      border-right: 1px solid #1e293b;
+      background: rgba(17, 27, 51, 0.45);
+    }
+    .tech-name { font-weight: 700; color: #34d399; white-space: nowrap; }
+    .tech-eda { font-weight: 700; color: #38bdf8; white-space: nowrap; }
+    .highlight-cyan { color: #38bdf8; font-weight: 700; }
+
+    .note-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #a7f3d0;
+      font-size: 14px;
+    }
+
+    /* 3 Cards chỉ số kỹ thuật */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #0d1426;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #334155; }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .c-green { color: #34d399; }
+    .c-blue { color: #38bdf8; }
+    .c-purple { color: #c084fc; }
+    .card ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .card li { margin-bottom: 8px; }
+    .card strong { color: #ffffff; }
+
+    /* Bottom CTA */
+    .cta-box {
+      background: #0d1426;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .cta-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #34d399;
+    }
+    .cta-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-outline {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .btn-outline:hover { background: #1e293b; }
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #10b981;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #042f2e;
+    }
+    .btn-primary:hover { background: #34d399; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #1e293b;
+      background: #060b19;
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body>
 
-  <!-- Thanh Menu Điều Hướng -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="index.html" class="flex items-center gap-2.5 text-sm font-bold tracking-wider text-cyan-400">
-        <span class="inline-block h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
-        AI CHIP CAREER LHU · NHÓM 05
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">⚙</div>
+        <div>
+          <span class="brand-text-top">AI CHIP CAREER</span>
+          <span class="brand-text-sub">LHU · NHÓM 05</span>
+        </div>
       </a>
-
-      <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
-        <a href="index.html" class="rounded-lg px-3.5 py-2 text-slate-300 transition hover:bg-slate-800/70 hover:text-white">
-          Trang chủ &amp; Thị trường
-        </a>
-        <a href="ky-thuat.html" aria-current="page" class="nav-link-active rounded-lg px-3.5 py-2 font-semibold transition">
-          Kỹ thuật &amp; Công cụ
-        </a>
-        <a href="lo-trinh.html" class="rounded-lg px-3.5 py-2 text-slate-300 transition hover:bg-slate-800/70 hover:text-white">
-          Lộ trình &amp; Môn học LHU
-        </a>
-        <a href="trac-nghiem.html" class="rounded-lg px-3.5 py-2 text-slate-300 transition hover:bg-slate-800/70 hover:text-white">
-          Test độ hợp nghề
-        </a>
+      <nav>
+        <a href="index.html" class="nav-link">Trang chủ &amp; Thị trường</a>
+        <a href="ky-thuat.html" class="nav-link active">Kỹ thuật &amp; Công cụ</a>
+        <a href="lo-trinh.html" class="nav-link">Lộ trình &amp; Môn học LHU</a>
+        <a href="trac-nghiem.html" class="nav-link">Test độ hợp nghề</a>
       </nav>
-
-      <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" class="md:hidden rounded-lg border border-slate-700 p-2 text-slate-300 hover:bg-slate-800">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-950 px-4 py-3 md:hidden">
-      <div class="flex flex-col gap-1.5 text-sm font-medium">
-        <a href="index.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800">Trang chủ &amp; Thị trường</a>
-        <a href="ky-thuat.html" aria-current="page" class="nav-link-active rounded-lg px-3 py-2 font-semibold">Kỹ thuật &amp; Công cụ</a>
-        <a href="lo-trinh.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800">Lộ trình &amp; Môn học LHU</a>
-        <a href="trac-nghiem.html" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800">Test độ hợp nghề</a>
-      </div>
     </div>
   </header>
 
-  <!-- Nội dung chính -->
-  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-16">
+  <main>
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Trang 02 · Quy trình IC Design &amp; Bộ công cụ EDA
+    </div>
+    <h1>Kỹ thuật Thiết kế Vi mạch &amp; Công cụ EDA</h1>
+    <p class="subtitle">
+      Từ ý tưởng kiến trúc ban đầu đến tệp bố cục silicon gửi nhà máy đúc chip (Tape-out), cùng các chỉ số đánh giá hiệu năng và bộ công cụ tiêu chuẩn công nghiệp.
+    </p>
 
-    <!-- Header Section -->
-    <section class="space-y-4">
-      <span class="inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-400">
-        Trang 02 · Quy trình IC Design &amp; Bộ công cụ EDA
-      </span>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-        Kỹ thuật Thiết kế Vi mạch &amp; Công cụ EDA
-      </h1>
-      <p class="max-w-3xl text-base text-slate-400">
-        Từ ý tưởng kiến trúc ban đầu đến tệp bố cục silicon gửi nhà máy đúc chip (Tape-out), cùng các chỉ số đánh giá hiệu năng và bộ công cụ tiêu chuẩn công nghiệp.
-      </p>
-    </section>
-
-    <!-- 1. Quy trình thiết kế chip 5 bước -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-white">1. Quy trình thiết kế chip 5 bước</h2>
-      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60">
-        <table class="w-full border-collapse text-left text-sm">
+    <section>
+      <h2>1. Quy trình thiết kế chip 5 bước</h2>
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="border-b border-slate-800 bg-slate-900 text-cyan-400">
-              <th class="px-5 py-3.5 font-semibold">Bước</th>
-              <th class="px-5 py-3.5 font-semibold">Mục tiêu</th>
-              <th class="px-5 py-3.5 font-semibold">Nội dung cốt lõi</th>
+            <tr>
+              <th>Bước</th>
+              <th>Mục tiêu</th>
+              <th>Nội dung cốt lõi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-800/70 text-slate-300">
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-5 py-4 font-semibold text-white">1. Kiến trúc hệ thống</td>
-              <td class="px-5 py-4 text-emerald-400">Lên kế hoạch tổng thể</td>
-              <td class="px-5 py-4">Xác định chức năng, cấu trúc tổng thể, chi phí và định hướng hiệu năng sản phẩm.</td>
+          <tbody>
+            <tr>
+              <td class="step-title">1. Kiến trúc hệ thống</td>
+              <td class="step-goal">Lên kế hoạch tổng thể</td>
+              <td>Xác định chức năng, cấu trúc tổng thể, chi phí và định hướng hiệu năng sản phẩm.</td>
             </tr>
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-5 py-4 font-semibold text-white">2. Thiết kế RTL</td>
-              <td class="px-5 py-4 text-emerald-400">Viết mã phần cứng</td>
-              <td class="px-5 py-4">Dùng Verilog/SystemVerilog mô tả mạch ở mức đăng ký truyền (xương sống thiết kế số).</td>
+            <tr>
+              <td class="step-title">2. Thiết kế RTL</td>
+              <td class="step-goal">Viết mã phần cứng</td>
+              <td>Dùng Verilog/SystemVerilog mô tả mạch ở mức đăng ký truyền (xương sống thiết kế số).</td>
             </tr>
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-5 py-4 font-semibold text-white">3. Kiểm thử (Verification)</td>
-              <td class="px-5 py-4 text-emerald-400">Xác minh tính đúng đắn</td>
-              <td class="px-5 py-4">Kiểm tra lỗi logic trước chế tạo, giúp giảm chi phí sửa lỗi hàng nghìn lần so với sau khi đúc.</td>
+            <tr>
+              <td class="step-title">3. Kiểm thử (Verification)</td>
+              <td class="step-goal">Xác minh tính đúng đắn</td>
+              <td>Kiểm tra lỗi logic trước chế tạo, giúp giảm chi phí sửa lỗi hàng nghìn lần so với sau khi đúc.</td>
             </tr>
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-5 py-4 font-semibold text-white">4. Thiết kế vật lý</td>
-              <td class="px-5 py-4 text-emerald-400">Tạo bố cục silicon</td>
-              <td class="px-5 py-4">Tổng hợp cổng logic → đặt vị trí → đi dây; tối ưu thời gian, công suất và diện tích.</td>
+            <tr>
+              <td class="step-title">4. Thiết kế vật lý</td>
+              <td class="step-goal">Tạo bố cục silicon</td>
+              <td>Tổng hợp cổng logic → đặt vị trí → đi dây; tối ưu thời gian, công suất và diện tích.</td>
             </tr>
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-5 py-4 font-semibold text-white">5. Tape-out</td>
-              <td class="px-5 py-4 text-emerald-400">Gửi sản xuất</td>
-              <td class="px-5 py-4">Hoàn tất kiểm tra, xuất file <strong class="text-cyan-400">GDSII</strong> gửi nhà máy đúc chip (mốc quan trọng nhất).</td>
+            <tr>
+              <td class="step-title">5. Tape-out</td>
+              <td class="step-goal">Gửi sản xuất</td>
+              <td>Hoàn tất kiểm tra, xuất file <span class="highlight-cyan">GDSII</span> gửi nhà máy đúc chip (mốc quan trọng nhất).</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="rounded-xl border border-cyan-500/30 bg-cyan-950/20 px-5 py-3.5 text-sm text-cyan-200">
+      <div class="note-box">
         <strong>Nguyên tắc cốt lõi:</strong> Đi từ <em>trừu tượng đến cụ thể</em> nhằm giảm thiểu rủi ro và chi phí phát triển.
       </div>
     </section>
 
-    <!-- 2. Ba chỉ số kỹ thuật cốt lõi -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-white">2. Ba chỉ số kỹ thuật cốt lõi</h2>
-      <div class="grid gap-6 md:grid-cols-3">
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-          <h3 class="text-lg font-bold text-cyan-400">PPA (Bộ ba đánh đổi)</h3>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
-            <li><strong class="text-white">Performance (Hiệu suất):</strong> Tốc độ xử lý, tần số hoạt động.</li>
-            <li><strong class="text-white">Power (Công suất):</strong> Điện năng tiêu thụ, tản nhiệt, pin.</li>
-            <li><strong class="text-white">Area (Diện tích):</strong> Kích thước silicon quyết định giá thành sản xuất.</li>
-          </ul>
-        </div>
-
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-          <h3 class="text-lg font-bold text-emerald-400">TOPS (Sức mạnh AI)</h3>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
-            <li><strong class="text-white">Định nghĩa:</strong> 1 nghìn tỷ phép tính/giây (Tera Operations Per Second).</li>
-            <li><strong class="text-white">Ứng dụng:</strong> Đo hiệu năng NPU/TPU (chip AI hiện đại đạt từ vài trăm đến &gt;1.000 TOPS).</li>
-          </ul>
-        </div>
-
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-          <h3 class="text-lg font-bold text-purple-400">TOPS/Watt (Hiệu quả năng lượng)</h3>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
-            <li><strong class="text-white">Ý nghĩa:</strong> Chỉ số quan trọng nhất của chip AI/Data Center.</li>
-            <li><strong class="text-white">Giá trị:</strong> Càng cao càng tiết kiệm điện, giảm hàng triệu USD chi phí vận hành.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Ngôn ngữ & Công cụ EDA tiêu chuẩn -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-white">3. Ngôn ngữ &amp; Công cụ EDA tiêu chuẩn</h2>
-      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60">
-        <table class="w-full border-collapse text-left text-sm">
-          <thead>
-            <tr class="border-b border-slate-800 bg-slate-900 text-cyan-400">
-              <th class="px-5 py-3.5 font-semibold">Nhóm</th>
-              <th class="px-5 py-3.5 font-semibold">Công nghệ / Hãng</th>
-              <th class="px-5 py-3.5 font-semibold">Vai trò chính</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70 text-slate-300">
-            <tr class="hover:bg-slate-800/40">
-              <td rowspan="4" class="px-5 py-4 font-semibold text-white align-top border-r border-slate-800/70">Ngôn ngữ thiết kế &amp; kiểm thử</td>
-              <td class="px-5 py-3.5 font-semibold text-cyan-300">SystemVerilog / Verilog</td>
-              <td class="px-5 py-3.5">Chuẩn thiết kế và kiểm thử hướng đối tượng chủ đạo hiện nay.</td>
-            </tr>
-            <tr class="hover:bg-slate-800/40">
-              <td class="px-5 py-3.5 font-semibold text-cyan-300">VHDL</td>
+    <section>
+      <h2>2. Ba chỉ số kỹ thuật cốt lõi</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3 class="c-green">PPA (Bộ ba đánh đổi)</h3>
+          <ul>
