@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lộ trình &amp; Môn học LHU — Semiconductor &amp; AI Chip Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-base': '#0b0f19',
+            'bg-card': '#131b2e',
+            'bg-elevated': '#18223a',
+            'neon': '#00f3ff',
+            'text-primary': '#f1f5f9',
+            'text-secondary': '#94a3b8',
+            'text-muted': '#64748b'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-elevated: #18223a;
+      --neon-cyan: #00f3ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f19;
+      background-image:
+        linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      margin: 0;
+    }
+
+    .neon-card {
+      background-color: #131b2e;
+      border: 1px solid rgba(0, 243, 255, 0.22);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .neon-card:hover {
+      border-color: rgba(0, 243, 255, 0.7);
+      box-shadow: 0 0 24px rgba(0, 243, 255, 0.12);
+    }
+
+    .neon-glow-text {
+      text-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
+    }
+
+    .nav-link-active {
+      color: #00f3ff;
+      background-color: rgba(0, 243, 255, 0.1);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+    }
+
+    .year-tab-btn,
+    .abet-pill {
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .year-tab-btn.is-active,
+    .abet-pill.is-active {
+      background-color: #00f3ff;
+      color: #0b0f19;
+      border-color: #00f3ff;
+    }
+
+    .timeline-line {
+      background: linear-gradient(to bottom, rgba(0, 243, 255, 0.75), rgba(0, 243, 255, 0.18));
+    }
+
+    .milestone-check:checked + span {
+      color: #00f3ff;
+      text-decoration: line-through;
+      text-decoration-color: rgba(0, 243, 255, 0.55);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b0f19] text-[#f1f5f9] antialiased selection:bg-[#00f3ff]/20 selection:text-[#00f3ff]">
+
+  <!-- Fixed Top Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#00f3ff]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-[#131b2e] border border-[#00f3ff]/50 flex items-center justify-center group-hover:border-[#00f3ff] transition-colors">
+            <svg class="w-5 h-5 text-[#00f3ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-sm tracking-wide text-[#f1f5f9] leading-tight">AI CHIP CAREER</span>
+            <span class="font-mono text-[11px] text-[#00f3ff] leading-tight">LHU · NHÓM 05</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Trang chủ &amp; Thị trường
+          </a>
+          <a href="ky-thuat.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Kỹ thuật &amp; Công cụ
+          </a>
+          <a href="lo-trinh.html" aria-current="page" class="nav-link-active px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+            Lộ trình &amp; Môn học LHU
+          </a>
+          <a href="trac-nghiem.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Test độ hợp nghề
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg bg-[#131b2e] border border-[#00f3ff]/30 text-[#00f3ff] hover:bg-[#18223a] transition-colors">
+          <span class="sr-only">Mở menu điều hướng</span>
+          <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#00f3ff]/20 bg-[#0b0f19]/95 px-4 py-3 space-y-1.5">
+      <a href="index.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Trang chủ &amp; Thị trường
+      </a>
+      <a href="ky-thuat.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Kỹ thuật &amp; Công cụ
+      </a>
+      <a href="lo-trinh.html" aria-current="page" class="nav-link-active block px-3.5 py-2.5 rounded-lg text-sm font-medium">
+        Lộ trình &amp; Môn học LHU
+      </a>
+      <a href="trac-nghiem.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Test độ hợp nghề
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- 1. Hero Section -->
+      <section aria-labelledby="roadmap-hero-title" class="neon-card rounded-2xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b0f19] border border-[#00f3ff]/40 text-xs font-mono text-[#00f3ff]">
+              <span class="w-2 h-2 rounded-full bg-[#00f3ff] shrink-0"></span>
+              <span>Trang 03 · CTĐT CNTT LHU (150 Tín chỉ · Chuẩn ABET Hoa Kỳ)</span>
+            </div>
+
+            <div class="space-y-2">
+              <h1 id="roadmap-hero-title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#f1f5f9] leading-tight">
+                Lộ trình 4 năm &amp; Môn học <span class="text-[#00f3ff] neon-glow-text">LHU</span>
+              </h1>
+              <p class="text-[#94a3b8] text-base sm:text-lg leading-relaxed max-w-2xl">
+                Ánh xạ trực tiếp chương trình đào tạo 150 tín chỉ chuẩn kiểm định ABET của Khoa Công nghệ Thông tin — Đại học Lạc Hồng thành lộ trình phát triển Kỹ sư Thiết kế Vi mạch &amp; Chip AI.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#timeline-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00f3ff] text-[#0b0f19] font-semibold text-sm hover:bg-[#33f6ff] transition-colors">
+                <span>Xem Timeline 4 năm</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12l7 7 7-7"></path>
+                </svg>
+              </a>
+              <a href="#abet-mapping-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/50 text-[#00f3ff] font-semibold text-sm hover:bg-[#00f3ff]/10 transition-colors">
+                <span>Bảng đối chiếu môn học LHU</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Readiness Tracker Panel -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#0b0f19] border border-[#00f3ff]/30 rounded-xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#00f3ff]/15 pb-3">
+                <span class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider">TIẾN ĐỘ CHUẨN BỊ CỦA BẠN</span>
+                <span id="readiness-percent" class="font-mono text-xs font-bold text-[#00f3ff] tabular-nums">0% (0/4)</span>
+              </div>
+
+              <div class="w-full h-2 rounded-full bg-[#131b2e] overflow-hidden border border-[#00f3ff]/20">
+                <div id="readiness-bar" class="h-full bg-[#00f3ff] rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+
+              <div class="space-y-2.5">
+                <label class="flex items-start gap-3 p-2.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/15 hover:border-[#00f3ff]/40 cursor-pointer transition-colors">
+                  <input type="checkbox" data-milestone="y1" class="milestone-check mt-0.5 rounded bg-[#0b0f19] border-[#00f3ff]/50 text-[#00f3ff] focus:ring-[#00f3ff]">
+                  <span class="text-xs sm:text-sm text-[#f1f5f9] leading-snug">Năm 1: Thành thạo C/Python, Git &amp; Cấu trúc máy tính</span>
+                </label>
+                <label class="flex items-start gap-3 p-2.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/15 hover:border-[#00f3ff]/40 cursor-pointer transition-colors">
+                  <input type="checkbox" data-milestone="y2" class="milestone-check mt-0.5 rounded bg-[#0b0f19] border-[#00f3ff]/50 text-[#00f3ff] focus:ring-[#00f3ff]">
+                  <span class="text-xs sm:text-sm text-[#f1f5f9] leading-snug">Năm 2: Nắm Điện tử, Tín hiệu số, Linux &amp; Verilog</span>
+                </label>
+                <label class="flex items-start gap-3 p-2.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/15 hover:border-[#00f3ff]/40 cursor-pointer transition-colors">
+                  <input type="checkbox" data-milestone="y3" class="milestone-check mt-0.5 rounded bg-[#0b0f19] border-[#00f3ff]/50 text-[#00f3ff] focus:ring-[#00f3ff]">
+                  <span class="text-xs sm:text-sm text-[#f1f5f9] leading-snug">Năm 3: Thiết kế RTL/NPU, Kiểm thử UVM &amp; FPGA</span>
+                </label>
+                <label class="flex items-start gap-3 p-2.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/15 hover:border-[#00f3ff]/40 cursor-pointer transition-colors">
+                  <input type="checkbox" data-milestone="y4" class="milestone-check mt-0.5 rounded bg-[#0b0f19] border-[#00f3ff]/50 text-[#00f3ff] focus:ring-[#00f3ff]">
+                  <span class="text-xs sm:text-sm text-[#f1f5f9] leading-snug">Năm 4: Khóa luận tối ưu PPA &amp; Thực tập IC Design</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Timeline lộ trình 4 năm -->
+      <section id="timeline-section" aria-labelledby="timeline-heading" class="space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 id="timeline-heading" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
+              1. Timeline lộ trình 4 năm từ sinh viên LHU đến Kỹ sư Chip AI
+            </h2>
+            <p class="text-sm sm:text-base text-[#94a3b8] mt-1">
+              Phân bổ theo đúng tiến độ 8 học kỳ (150 tín chỉ) của Khoa Công nghệ Thông tin — Đại học Lạc Hồng.
+            </p>
+          </div>
+
+          <!-- Year Filter Tabs -->
+          <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-[#131b2e] border border-[#00f3ff]/25 self-start md:self-auto" role="group" aria-label="Chọn năm học trên timeline">
+            <button type="button" data-year-filter="all" class="year-tab-btn is-active px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-transparent">
+              Tất cả (4 năm)
+            </button>
+            <button type="button" data-year-filter="1" class="year-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent">
+              Năm 1
+            </button>
+            <button type="button" data-year-filter="2" class="year-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent">
+              Năm 2
+            </button>
+            <button type="button" data-year-filter="3" class="year-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent">
+              Năm 3
+            </button>
+            <button type="button" data-year-filter="4" class="year-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#94a3b8] hover:text-[#f1f5f9] border border-transparent">
+              Năm 4
+            </button>
+          </div>
+        </div>
+
+        <!-- Vertical Timeline Container -->
+        <div class="relative pl-6 sm:pl-10 space-y-6">
+          <div class="timeline-line absolute left-2.5 sm:left-4 top-3 bottom-3 w-0.5 rounded-full" aria-hidden="true"></div>
+
+          <!-- Year 1 -->
+          <article data-year="1" class="timeline-item neon-card rounded-2xl p-6 sm:p-7 relative">
+            <div class="absolute -left-[22px] sm:-left-[31px] top-7 w-4 h-4 rounded-full bg-[#0b0f19] border-2 border-[#00f3ff] shadow-[0_0_12px_rgba(0,243,255,0.6)]" aria-hidden="true"></div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/35">
+                    NĂM 1 · HK1 &amp; HK2 (37 TÍN CHỈ)
+                  </span>
+                  <span class="font-mono text-xs text-[#94a3b8]">Xây gốc Phần cứng, Toán &amp; Lập trình</span>
+                </div>
+                <span class="font-mono text-xs text-[#00f3ff]">Giai đoạn Khởi tạo</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f1f5f9]">
+                Làm chủ Lập trình C, Cấu trúc máy tính, Điện tử cơ bản &amp; Mã nguồn mở
+              </h3>
+              <p class="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+                Giai đoạn bản lề tại LHU giúp bạn nắm chắc tư duy thuật toán, kiến trúc phần cứng máy tính cơ bản, nguyên lý mạch điện tử và kỹ năng làm việc nhóm trên Git/GitHub.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Học phần LHU tiêu biểu</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Nhập môn CNTT (1 TC · 111106)</li>
+                    <li>• Cấu trúc &amp; lắp ráp máy tính (3 TC)</li>
+                    <li>• Nhập môn &amp; Kỹ thuật lập trình (4 TC)</li>
+                    <li>• Điện tử cơ bản (2 TC) &amp; Phần mềm MNM (2 TC)</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Kỹ năng Vi mạch tích lũy</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Biểu diễn bit, hệ nhị phân/hex, con trỏ C</li>
+                    <li>• Hiểu cổng logic, linh kiện bán dẫn cơ bản</li>
+                    <li>• Sử dụng Linux cơ bản &amp; Git workflow</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Sản phẩm đầu ra</div>
+                  <p class="text-xs text-[#94a3b8] leading-relaxed">
+                    Hoàn thành đồ án Nhập môn CNTT trên GitHub; viết chương trình C mô phỏng phép tính ma trận và quản lý bộ nhớ cấp bit.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Year 2 -->
+          <article data-year="2" class="timeline-item neon-card rounded-2xl p-6 sm:p-7 relative">
+            <div class="absolute -left-[22px] sm:-left-[31px] top-7 w-4 h-4 rounded-full bg-[#0b0f19] border-2 border-[#00f3ff] shadow-[0_0_12px_rgba(0,243,255,0.6)]" aria-hidden="true"></div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/35">
+                    NĂM 2 · HK3 &amp; HK4 (46 TÍN CHỈ)
+                  </span>
+                  <span class="font-mono text-xs text-[#94a3b8]">Tín hiệu số, Toán rời rạc &amp; Giải thuật</span>
+                </div>
+                <span class="font-mono text-xs text-[#00f3ff]">Giai đoạn Chuyển dịch Phần cứng</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f1f5f9]">
+                Chinh phục Tín hiệu số, Giải thuật, Lập trình OOP &amp; Học Verilog
+              </h3>
+              <p class="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+                Chuyển từ tư duy lập trình tuần tự sang thiết kế song song của phần cứng số. Nắm vững đại số Boolean, xử lý tín hiệu số, cấu trúc dữ liệu và bắt đầu viết module mô tả phần cứng (HDL).
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Học phần LHU tiêu biểu</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Tín hiệu số cơ bản (2 TC)</li>
+                    <li>• Toán rời rạc (3 TC)</li>
+                    <li>• Cấu trúc dữ liệu &amp; giải thuật (3 TC)</li>
+                    <li>• Lập trình OOP (3 TC) &amp; Kiến tập (2 TC)</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Kỹ năng Vi mạch tích lũy</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Thiết kế mạch tổ hợp, Flip-Flop &amp; FSM</li>
+                    <li>• Tư duy hướng đối tượng (nền tảng cho UVM)</li>
+                    <li>• Tự học Verilog / SystemVerilog cơ bản</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Sản phẩm đầu ra</div>
+                  <p class="text-xs text-[#94a3b8] leading-relaxed">
+                    Thiết kế và mô phỏng dạng sóng (Waveform) cho bộ ALU 32-bit hoặc nhân xử lý RISC-V đơn giản bằng Icarus Verilog / ModelSim.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Year 3 -->
+          <article data-year="3" class="timeline-item neon-card rounded-2xl p-6 sm:p-7 relative">
+            <div class="absolute -left-[22px] sm:-left-[31px] top-7 w-4 h-4 rounded-full bg-[#0b0f19] border-2 border-[#00f3ff] shadow-[0_0_12px_rgba(0,243,255,0.6)]" aria-hidden="true"></div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/35">
+                    NĂM 3 · HK5 &amp; HK6 (36 TÍN CHỈ)
+                  </span>
+                  <span class="font-mono text-xs text-[#94a3b8]">Giao tiếp thiết bị, Python AI &amp; Hệ thống</span>
+                </div>
+                <span class="font-mono text-xs text-[#00f3ff]">Giai đoạn Chuyên sâu Chip AI</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f1f5f9]">
+                Thiết kế Bộ tăng tốc AI (MAC/Systolic Array) &amp; Kiểm thử RTL
+              </h3>
+              <p class="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+                Kết hợp môn Giao tiếp thiết bị và Python cho học máy để hiểu rõ cách phần mềm AI giao tiếp với phần cứng. Tập trung viết RTL tổng hợp được và kiểm thử tự động.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Học phần LHU tiêu biểu</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Lập trình giao tiếp thiết bị (2 TC)</li>
+                    <li>• Python cho học máy / Thị giác MT (2 TC)</li>
+                    <li>• Phân tích thiết kế hệ thống (3 TC)</li>
+                    <li>• English 5 &amp; English 6 (8 TC)</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Kỹ năng Vi mạch tích lũy</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Thiết kế khối nhân ma trận NPU (INT8/FP16)</li>
+                    <li>• Viết Testbench SystemVerilog &amp; Python script</li>
+                    <li>• Đọc tài liệu datasheet &amp; chuẩn giao tiếp AXI/SPI</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Sản phẩm đầu ra</div>
+                  <p class="text-xs text-[#94a3b8] leading-relaxed">
+                    Xây dựng bộ tăng tốc phép tính tích chập CNN (Systolic Array) chạy mô phỏng hoặc nạp thử nghiệm lên kit FPGA.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Year 4 -->
+          <article data-year="4" class="timeline-item neon-card rounded-2xl p-6 sm:p-7 relative">
+            <div class="absolute -left-[22px] sm:-left-[31px] top-7 w-4 h-4 rounded-full bg-[#00f3ff] border-2 border-[#0b0f19] shadow-[0_0_16px_rgba(0,243,255,0.85)]" aria-hidden="true"></div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#00f3ff] text-[#0b0f19]">
+                    NĂM 4 · HK7 &amp; HK8 (31 TÍN CHỈ)
+                  </span>
+                  <span class="font-mono text-xs text-[#00f3ff]">Trí tuệ nhân tạo, Thực tập &amp; Tốt nghiệp</span>
+                </div>
+                <span class="font-mono text-xs text-[#00f3ff]">Sẵn sàng Fresher IC Design</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f1f5f9]">
+                Tối ưu PPA/TOPS, Thực tập Doanh nghiệp &amp; Khóa luận Tốt nghiệp
+              </h3>
+              <p class="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+                Hoàn thiện học phần Trí tuệ nhân tạo, Kiểm thử đảm bảo chất lượng và thực tập tại các công ty bán dẫn (Marvell, Renesas, Ampere, FPT Semiconductor...) để sẵn sàng gia nhập thị trường lao động.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Học phần LHU tiêu biểu</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Trí tuệ nhân tạo (3 TC · Tự chọn HK7)</li>
+                    <li>• Kiểm thử &amp; ĐBCL phần mềm (3 TC)</li>
+                    <li>• Phát triển ứng dụng (9 TC)</li>
+                    <li>• Thực tập (2 TC) &amp; Tốt nghiệp (8 TC)</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Kỹ năng Vi mạch tích lũy</div>
+                  <ul class="text-xs text-[#94a3b8] space-y-1">
+                    <li>• Quy trình RTL → Synthesis → STA → GDSII</li>
+                    <li>• Đánh đổi chỉ số PPA &amp; tối ưu TOPS/Watt</li>
+                    <li>• Kỹ năng phỏng vấn RTL/UVM bằng tiếng Anh</li>
+                  </ul>
+                </div>
+                <div class="bg-[#0b0f19] border border-[#00f3ff]/20 rounded-xl p-3.5">
+                  <div class="font-mono text-[11px] text-[#00f3ff] uppercase mb-1.5">Cột mốc nghề nghiệp</div>
+                  <p class="text-xs text-[#94a3b8] leading-relaxed">
+                    Đảm nhận vị trí <strong class="text-[#f1f5f9]">Fresher RTL Design / Verification / Physical Design Engineer</strong> với mức thu nhập khởi điểm 15 – 25 triệu VNĐ/tháng.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. 5 Trụ cột đào tạo chuẩn ABET -->
+      <section aria-labelledby="abet-pillars-heading" class="space-y-6">
+        <div>
+          <h2 id="abet-pillars-heading" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
+            2. Năm trụ cột đào tạo chuẩn ABET tại Đại học Lạc Hồng
+          </h2>
+          <p class="text-sm sm:text-base text-[#94a3b8] mt-1">
+            Ngành Công nghệ Thông tin LHU đã đạt chứng nhận kiểm định quốc tế <strong class="text-[#f1f5f9]">ABET (Hoa Kỳ)</strong> chu kỳ 6 năm, giúp sinh viên đáp ứng chuẩn năng lực toàn cầu của các tập đoàn bán dẫn.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="neon-card rounded-xl p-5 space-y-2.5">
+            <span class="font-mono text-xs text-[#00f3ff] bg-[#00f3ff]/10 px-2 py-0.5 rounded border border-[#00f3ff]/30">ABET 01</span>
+            <h3 class="font-display font-bold text-base text-[#f1f5f9]">Giải quyết vấn đề kỹ thuật</h3>
+            <p class="text-xs text-[#94a3b8] leading-relaxed">
+              Vận dụng Toán, Khoa học và Kỹ thuật để phân tích bài toán hiệu năng, xung nhịp và lỗi logic vi mạch phức tạp.
+            </p>
+          </div>
+
+          <div class="neon-card rounded-xl p-5 space-y-2.5">
+            <span class="font-mono text-xs text-[#00f3ff] bg-[#00f3ff]/10 px-2 py-0.5 rounded border border-[#00f3ff]/30">ABET 02</span>
+            <h3 class="font-display font-bold text-base text-[#f1f5f9]">Thiết kế hệ thống chuẩn PPA</h3>
+            <p class="text-xs text-[#94a3b8] leading-relaxed">
+              Kiến tạo khối phần cứng và kiến trúc chip cân bằng giữa tốc độ (Performance), điện năng (Power) và diện tích (Area).
+            </p>
+          </div>
+
+          <div class="neon-card rounded-xl p-5 space-y-2.5">
+            <span class="font-mono text-xs text-[#00f3ff] bg-[#00f3ff]/10 px-2 py-0.5 rounded border border-[#00f3ff]/30">ABET 03</span>
+            <h3 class="font-display font-bold text-base text-[#f1f5f9]">Giao tiếp kỹ thuật hiệu quả</h3>
+            <p class="text-xs text-[#94a3b8] leading-relaxed">
+              Soạn thảo đặc tả thiết kế (Design Spec), báo cáo kiểm thử và thuyết trình giải pháp kỹ thuật bằng tiếng Anh chuyên ngành.
+            </p>
+          </div>
+
+          <div class="neon-card rounded-xl p-5 space-y-2.5">
+            <span class="font-mono text-xs text-[#00f3ff] bg-[#00f3ff]/10 px-2 py-0.5 rounded border border-[#00f3ff]/30">ABET 04</span>
+            <h3 class="font-display font-bold text-base text-[#f1f5f9]">Đạo đức &amp; Trách nhiệm</h3>
+            <p class="text-xs text-[#94a3b8] leading-relaxed">
+              Tuân thủ bảo mật sở hữu trí tuệ (IP Core), an toàn hệ thống và trách nhiệm xã hội khi phát triển phần cứng AI.
+            </p>
+          </div>
+
+          <div class="neon-card rounded-xl p-5 space-y-2.5">
+            <span class="font-mono text-xs text-[#00f3ff] bg-[#00f3ff]/10 px-2 py-0.5 rounded border border-[#00f3ff]/30">ABET 05</span>
+            <h3 class="font-display font-bold text-base text-[#f1f5f9]">Làm việc nhóm &amp; Tự học</h3>
+            <p class="text-xs text-[#94a3b8] leading-relaxed">
+              Phối hợp nhóm đa vai trò (RTL – Verification – Physical Design) qua Git/EDA và liên tục cập nhật công nghệ bán dẫn mới.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Bảng đối chiếu môn học LHU với kỹ năng nghề nghiệp & 5 trụ cột ABET -->
+      <section id="abet-mapping-section" aria-labelledby="mapping-heading" class="space-y-6">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <h2 id="mapping-heading" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
+                3. Đối chiếu môn học CTĐT CNTT LHU với Kỹ năng Chip AI &amp; Chuẩn ABET
+              </h2>
+              <p class="text-sm sm:text-base text-[#94a3b8] mt-1">
+                Bảng ánh xạ các học phần thực tế trong CTĐT CNTT Đại học Lạc Hồng (150 tín chỉ) sang năng lực cốt lõi của kỹ sư vi mạch.
+              </p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="w-full lg:w-72">
+              <label for="course-search" class="sr-only">Tìm kiếm môn học hoặc kỹ năng</label>
+              <input id="course-search" type="search" placeholder="Tìm môn học hoặc kỹ năng (vd: Verilog, AI)..." class="w-full px-3.5 py-2 rounded-xl bg-[#131b2e] border border-[#00f3ff]/30 text-sm text-[#f1f5f9] placeholder-[#64748b] focus:border-[#00f3ff] focus:ring-[#00f3ff]">
+            </div>
+          </div>
+
+          <!-- ABET Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Lọc môn học theo trụ cột ABET">
+            <button type="button" data-abet-filter="all" class="abet-pill is-active px-3 py-1.5 rounded-lg text-xs font-mono border border-[#00f3ff]/30">
+              Tất cả môn học
+            </button>
+            <button type="button" data-abet-filter="ABET 01" class="abet-pill px-3 py-1.5 rounded-lg text-xs font-mono text-[#94a3b8] bg-[#131b2e] border border-[#00f3ff]/25 hover:text-[#f1f5f9]">
+              ABET 01
+            </button>
+            <button type="button" data-abet-filter="ABET 02" class="abet-pill px-3 py-1.5 rounded-lg text-xs font-mono text-[#94a3b8] bg-[#131b2e] border border-[#00f3ff]/25 hover:text-[#f1f5f9]">
+              ABET 02
+            </button>
+            <button type="button" data-abet-filter="ABET 03" class="abet-pill px-3 py-1.5 rounded-lg text-xs font-mono text-[#94a3b8] bg-[#131b2e] border border-[#00f3ff]/25 hover:text-[#f1f5f9]">
+              ABET 03
+            </button>
+            <button type="button" data-abet-filter="ABET 04" class="abet-pill px-3 py-1.5 rounded-lg text-xs font-mono text-[#94a3b8] bg-[#131b2e] border border-[#00f3ff]/25 hover:text-[#f1f5f9]">
+              ABET 04
+            </button>
+            <button type="button" data-abet-filter="ABET 05" class="abet-pill px-3 py-1.5 rounded-lg text-xs font-mono text-[#94a3b8] bg-[#131b2e] border border-[#00f3ff]/25 hover:text-[#f1f5f9]">
+              ABET 05
+            </button>
+          </div>
+        </div>
+
+        <div class="neon-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#18223a] border-b border-[#00f3ff]/25">
+                  <th scope="col" class="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-[#00f3ff] min-w-[215px]">
+                    Học phần LHU (HK · Tín chỉ)
+                  </th>
+                  <th scope="col" class="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-[#00f3ff] min-w-[280px]">
+                    Ứng dụng trong Thiết kế Vi mạch &amp; Chip AI
+                  </th>
+                  <th scope="col" class="py-4 px-4 sm:px-6 font-mono text-xs uppercase tracking-wider text-[#00f3ff] min-w-[220px]">
+                    Trụ cột chuẩn ABET
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="course-table-body" class="divide-y divide-[#00f3ff]/15 text-sm">
+                <!-- 1. Nhập môn CNTT -->
+                <tr data-abet="ABET 03,ABET 04,ABET 05" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Nhập môn Công nghệ thông tin</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK1 · 1 tín chỉ · Mã HP: 111106</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Xây dựng tư duy hệ thống, quy trình làm việc nhóm chuyên nghiệp trên <strong class="text-[#f1f5f9] font-medium">Git/GitHub</strong> và đạo đức bảo mật bản quyền IP bán dẫn.
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 03 · Giao tiếp</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 04 · Đạo đức</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 05 · Nhóm</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 2. Cấu trúc và lắp ráp máy tính -->
+                <tr data-abet="ABET 01,ABET 02,ABET 03" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Cấu trúc và lắp ráp máy tính</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK1 · 3 tín chỉ</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Nền tảng trực tiếp cho <strong class="text-[#f1f5f9] font-medium">Kiến trúc máy tính</strong>: hiểu tổ chức CPU, Datapath, ALU, Bus dữ liệu, Cache/RAM và giao tiếp phần cứng.
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Phân tích</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Kiến trúc</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 03 · Đặc tả</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 3. Nhập môn & Kỹ thuật lập trình -->
+                <tr data-abet="ABET 01,ABET 02,ABET 05" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Nhập môn &amp; Kỹ thuật lập trình (C/C++)</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK1–HK2 · 4 tín chỉ</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Dùng <strong class="text-[#f1f5f9] font-medium">C/C++</strong> xây dựng mô hình tham chiếu (Golden Reference Model), thao tác bit/thanh ghi và phát triển IP mức hệ thống (SystemC).
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Thuật toán</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Thiết kế</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 05 · Tự học</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 4. Phần mềm mã nguồn mở -->
+                <tr data-abet="ABET 01,ABET 04,ABET 05" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Phần mềm mã nguồn mở (Linux)</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK1 · 2 tín chỉ</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Làm chủ <strong class="text-[#f1f5f9] font-medium">môi trường Hệ điều hành Linux &amp; Shell Script</strong> — nền tảng vận hành 100% công cụ EDA công nghiệp (Synopsys, Cadence) và công cụ open-source (Yosys, Verilator).
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Hệ thống</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 04 · Bản quyền</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 05 · Cộng đồng</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 5. Điện tử cơ bản -->
+                <tr data-abet="ABET 01,ABET 02" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Điện tử cơ bản</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK2 · 2 tín chỉ</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Hiểu nguyên lý vật lý bán dẫn, <strong class="text-[#f1f5f9] font-medium">Transistor CMOS, điện áp, công suất rò (Leakage)</strong> và độ trễ mạch — cơ sở tối ưu Power/Performance trong PPA.
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Vật lý mạch</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Tối ưu PPA</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 6. Tín hiệu số cơ bản -->
+                <tr data-abet="ABET 01,ABET 02" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Tín hiệu số cơ bản</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK3 · 2 tín chỉ</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Xử lý xung clock, chuyển đổi tín hiệu, mạch logic số, <strong class="text-[#f1f5f9] font-medium">bộ lọc số (DSP)</strong> và phân tích dạng sóng khi mô phỏng thiết kế RTL (Verilog/SystemVerilog).
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Tín hiệu số</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Thiết kế RTL</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 7. Lập trình giao tiếp thiết bị -->
+                <tr data-abet="ABET 01,ABET 02,ABET 03" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Lập trình giao tiếp thiết bị</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK6 · 2 tín chỉ</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Hiểu cơ chế <strong class="text-[#f1f5f9] font-medium">ngắt cứng (Interrupt), DMA, Bus I/O (UART/SPI/I2C/PCIe)</strong> và lập trình driver điều khiển khối tăng tốc phần cứng trên SoC/FPGA.
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Phần cứng</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Giao tiếp SoC</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 03 · Tài liệu</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 8. Lập trình Python cho học máy -->
+                <tr data-abet="ABET 01,ABET 02,ABET 05" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Lập trình Python cho học máy</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK6 · 2 tín chỉ (Tự chọn)</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Dùng <strong class="text-[#f1f5f9] font-medium">Python</strong> tự động hóa luồng chạy EDA, phân tích log kiểm thử (Verification) và tiền xử lý trọng số lượng tử hóa cho chip AI.
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Dữ liệu</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Tự động hóa</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 05 · Công cụ</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 9. Trí tuệ nhân tạo -->
+                <tr data-abet="ABET 01,ABET 02,ABET 04" class="course-row hover:bg-[#18223a]/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="font-display font-bold text-base text-[#f1f5f9]">Trí tuệ nhân tạo</div>
+                    <div class="font-mono text-xs text-[#00f3ff] mt-1">HK7 · 3 tín chỉ (Tự chọn)</div>
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top text-[#94a3b8] leading-relaxed">
+                    Nắm bản chất toán học mạng nơ-ron (CNN, Attention, INT8/FP16) để thiết kế kiến trúc <strong class="text-[#f1f5f9] font-medium">NPU / Tensor Array</strong> đạt hiệu suất TOPS/Watt cao nhất.
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 align-top">
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 01 · Toán AI</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 02 · Kiến trúc NPU</span>
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#00f3ff]/10 text-[#00f3ff] border border-[#00f3ff]/30">ABET 04 · AI an toàn</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="no-course-msg" class="hidden p-6 text-center text-sm text-[#94a3b8] border-t border-[#00f3ff]/15">
+            Không tìm thấy môn học phù hợp với bộ lọc hiện tại.
+          </div>
+        </div>
+
+        <p class="text-xs text-[#94a3b8]">
+          Nguồn đối chiếu: <a href="https://lhu.edu.vn/106/45268/Cong-nghe-thong-tin.html" target="_blank" rel="noopener noreferrer" class="text-[#00f3ff] hover:underline">Chương trình đào tạo ngành Công nghệ Thông tin — Đại học Lạc Hồng</a> &amp; <a href="https://lhu.edu.vn/118/44084/CNTT-Nganh-Cong-nghe-thong-tin-LHU-dat-chuan-kiem-dinh-ABET.html" target="_blank" rel="noopener noreferrer" class="text-[#00f3ff] hover:underline">Thông tin kiểm định ABET Khoa CNTT LHU</a>.
+        </p>
+      </section>
+
+      <!-- 5. CTA Bottom Navigation -->
+      <section aria-label="Điều hướng bước tiếp theo" class="neon-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider">Bước tiếp theo</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f1f5f9]">
+            Kiểm tra mức độ phù hợp của bạn với nghề Thiết kế Chip AI
+          </h2>
+          <p class="text-sm text-[#94a3b8]">
+            Hoàn thành bài trắc nghiệm nhanh 4 câu hỏi để nhận đánh giá năng lực và gợi ý hướng đi tiếp theo.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="ky-thuat.html" class="px-4 py-2.5 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/40 text-[#f1f5f9] text-sm font-medium hover:border-[#00f3ff] transition-colors">
+            ← Xem Kỹ thuật &amp; Công cụ
+          </a>
+          <a href="trac-nghiem.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00f3ff] text-[#0b0f19] text-sm font-semibold hover:bg-[#33f6ff] transition-colors">
+            <span>Làm bài Test ngay</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#00f3ff]/20 bg-[#0b0f19]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+      <p class="text-sm text-[#94a3b8]">
+        Sản phẩm số Nhóm 05 - Lớp 26CT111 - Khoa CNTT Đại học Lạc Hồng | GVHD: ThS. Nguyễn Minh Phúc
+      </p>
+    </div>
+  </footer>
+
+  <!-- Inline JavaScript -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose = document.getElementById('icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            iconOpen.classList.add('hidden');
+            iconClose.classList.remove('hidden');
+          } else {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          }
+        });
+      }
+
+      // 2. Interactive Readiness Checklist with localStorage
+      var checkboxes = document.querySelectorAll('.milestone-check');
+      var readinessPercent = document.getElementById('readiness-percent');
+      var readinessBar = document.getElementById('readiness-bar');
+      var STORAGE_KEY = 'lhu_chip_roadmap_milestones_v1';
+
+      function updateReadinessUI() {
+        var total = checkboxes.length;
+        var checked = 0;
+        var state = {};
+
+        checkboxes.forEach(function (cb) {
+          var key = cb.getAttribute('data-milestone');
+          state[key] = cb.checked;
+          if (cb.checked) checked++;
+        });
+
+        var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+        if (readinessPercent) readinessPercent.textContent = pct + '% (' + checked + '/' + total + ')';
+        if (readinessBar) readinessBar.style.width = pct + '%';
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach(function (cb) {
+          var key = cb.getAttribute('data-milestone');
+          if (saved && saved[key]) cb.checked = true;
+        });
+      } catch (e) {}
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateReadinessUI);
+      });
+      updateReadinessUI();
+
+      // 3. Timeline Year Filter
+      var yearButtons = document.querySelectorAll('[data-year-filter]');
+      var timelineItems = document.querySelectorAll('.timeline-item');
+
+      yearButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-year-filter');
+
+          yearButtons.forEach(function (b) {
+            b.classList.remove('is-active');
+            b.classList.add('text-[#94a3b8]');
+          });
+          btn.classList.add('is-active');
+          btn.classList.remove('text-[#94a3b8]');
+
+          timelineItems.forEach(function (item) {
+            var itemYear = item.getAttribute('data-year');
+            if (selected === 'all' || itemYear === selected) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. ABET Pillar Filter & Search for Course Mapping Table
+      var abetButtons = document.querySelectorAll('[data-abet-filter]');
+      var courseRows = document.querySelectorAll('.course-row');
+      var searchInput = document.getElementById('course-search');
+      var noCourseMsg = document.getElementById('no-course-msg');
+      var activePillar = 'all';
+
+      function filterCourses() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+
+        courseRows.forEach(function (row) {
+          var tags = row.getAttribute('data-abet') || '';
+          var text = row.textContent.toLowerCase();
+          var matchesPillar = activePillar === 'all' || tags.indexOf(activePillar) !== -1;
+          var matchesQuery = !query || text.indexOf(query) !== -1;
+
+          if (matchesPillar && matchesQuery) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (noCourseMsg) {
+          if (visibleCount === 0) {
+            noCourseMsg.classList.remove('hidden');
+          } else {
+            noCourseMsg.classList.add('hidden');
+          }
+        }
+      }
+
+      abetButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePillar = btn.getAttribute('data-abet-filter');
+
+          abetButtons.forEach(function (b) {
+            b.classList.remove('is-active');
+            b.classList.add('text-[#94a3b8]', 'bg-[#131b2e]');
+          });
+          btn.classList.add('is-active');
+          btn.classList.remove('text-[#94a3b8]', 'bg-[#131b2e]');
+
+          filterCourses();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterCourses);
+      }
+    })();
+  </script>
+</body>
+</html>
