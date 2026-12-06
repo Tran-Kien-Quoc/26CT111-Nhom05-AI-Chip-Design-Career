@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test độ hợp nghề — Semiconductor &amp; AI Chip Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-base': '#0b0f19',
+            'bg-card': '#131b2e',
+            'bg-elevated': '#18223a',
+            'neon': '#00f3ff',
+            'text-primary': '#f1f5f9',
+            'text-secondary': '#94a3b8',
+            'text-muted': '#64748b'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-elevated: #18223a;
+      --neon-cyan: #00f3ff;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: #0b0f19;
+      background-image:
+        linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      margin: 0;
+    }
+    .neon-card {
+      background-color: #131b2e;
+      border: 1px solid rgba(0, 243, 255, 0.22);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .neon-card:hover {
+      border-color: rgba(0, 243, 255, 0.7);
+      box-shadow: 0 0 24px rgba(0, 243, 255, 0.12);
+    }
+    .neon-glow-text {
+      text-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
+    }
+    .nav-link-active {
+      color: #00f3ff;
+      background-color: rgba(0, 243, 255, 0.1);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+    }
+    .option-label {
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .option-label:hover {
+      border-color: rgba(0, 243, 255, 0.6);
+      background-color: rgba(0, 243, 255, 0.06);
+    }
+    .option-label.is-selected {
+      border-color: #00f3ff;
+      background-color: rgba(0, 243, 255, 0.12);
+    }
+    .option-input:focus-visible + span {
+      outline: 2px solid #00f3ff;
+      outline-offset: 2px;
+    }
+    .progress-fill {
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-[#0b0f19] text-[#f1f5f9] antialiased selection:bg-[#00f3ff]/20 selection:text-[#00f3ff]">
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#00f3ff]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-[#131b2e] border border-[#00f3ff]/50 flex items-center justify-center group-hover:border-[#00f3ff] transition-colors">
+            <svg class="w-5 h-5 text-[#00f3ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-sm tracking-wide text-[#f1f5f9] leading-tight">AI CHIP CAREER</span>
+            <span class="font-mono text-[11px] text-[#00f3ff] leading-tight">LHU · NHÓM 05</span>
+          </div>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Trang chủ &amp; Thị trường
+          </a>
+          <a href="ky-thuat.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Kỹ thuật &amp; Công cụ
+          </a>
+          <a href="lo-trinh.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e] border border-transparent transition-colors">
+            Lộ trình &amp; Môn học LHU
+          </a>
+          <a href="trac-nghiem.html" aria-current="page" class="nav-link-active px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+            Test độ hợp nghề
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg bg-[#131b2e] border border-[#00f3ff]/30 text-[#00f3ff] hover:bg-[#18223a] transition-colors">
+          <span class="sr-only">Mở menu điều hướng</span>
+          <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#00f3ff]/20 bg-[#0b0f19]/95 px-4 py-3 space-y-1.5">
+      <a href="index.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Trang chủ &amp; Thị trường
+      </a>
+      <a href="ky-thuat.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Kỹ thuật &amp; Công cụ
+      </a>
+      <a href="lo-trinh.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#131b2e]">
+        Lộ trình &amp; Môn học LHU
+      </a>
+      <a href="trac-nghiem.html" aria-current="page" class="nav-link-active block px-3.5 py-2.5 rounded-lg text-sm font-medium">
+        Test độ hợp nghề
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <section aria-labelledby="quiz-title" class="neon-card rounded-2xl p-6 sm:p-10 lg:p-12 space-y-8">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b0f19] border border-[#00f3ff]/40 text-xs font-mono text-[#00f3ff]">
+            <span class="w-2 h-2 rounded-full bg-[#00f3ff] shrink-0"></span>
+            <span>Tự đánh giá · 4 câu hỏi · Khoảng 2 phút</span>
+          </div>
+          <h1 id="quiz-title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f1f5f9] leading-tight">
+            Test độ hợp nghề <span class="text-[#00f3ff] neon-glow-text">Thiết kế Chip AI</span>
+          </h1>
+          <p class="text-[#94a3b8] text-base leading-relaxed max-w-2xl">
+            Trả lời 4 câu hỏi dưới đây để xem mức độ phù hợp của bạn với nghề Kỹ sư Thiết kế Vi mạch &amp; Chip AI. Kết quả mang tính tham khảo để định hướng học tập.
+          </p>
+        </div>
+
+        <form id="quiz-form" class="space-y-6" novalidate>
+
+          <fieldset class="bg-[#0b0f19] border border-[#00f3ff]/25 rounded-xl p-5 sm:p-6 space-y-4">
+            <legend class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider px-2">Câu 1 · Tư duy logic số</legend>
+            <p class="font-display text-base sm:text-lg font-semibold text-[#f1f5f9]">
+              Bạn có thấy thú vị khi thiết kế mạch số bằng cổng logic, thanh ghi và máy trạng thái không?
+            </p>
+            <div class="grid gap-3">
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q1" value="3" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Rất thú vị, tôi thường tự vẽ sơ đồ mạch và mô phỏng để kiểm tra.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q1" value="2" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Khá thú vị, nhưng tôi cần được hướng dẫn từng bước.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q1" value="1" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Bình thường, tôi học được nếu có bài tập đi kèm.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q1" value="0" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Tôi không thích và ít muốn đi sâu vào mạch số.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bg-[#0b0f19] border border-[#00f3ff]/25 rounded-xl p-5 sm:p-6 space-y-4">
+            <legend class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider px-2">Câu 2 · Lập trình phần cứng</legend>
+            <p class="font-display text-base sm:text-lg font-semibold text-[#f1f5f9]">
+              Bạn đã từng viết hoặc đọc mã mô tả phần cứng như Verilog, SystemVerilog hoặc VHDL chưa?
+            </p>
+            <div class="grid gap-3">
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q2" value="3" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Đã viết module, testbench và chạy mô phỏng thành công.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q2" value="2" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Đã học qua môn học hoặc bài tập nhỏ có hướng dẫn.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q2" value="1" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Mới chỉ nghe tên, chưa thực hành.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q2" value="0" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Chưa từng tiếp cận.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bg-[#0b0f19] border border-[#00f3ff]/25 rounded-xl p-5 sm:p-6 space-y-4">
+            <legend class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider px-2">Câu 3 · Kiểm thử và tỉ mỉ</legend>
+            <p class="font-display text-base sm:text-lg font-semibold text-[#f1f5f9]">
+              Khi làm bài, bạn có sẵn sàng dành nhiều thời gian dò tìm lỗi nhỏ để đảm bảo kết quả chính xác tuyệt đối không?
+            </p>
+            <div class="grid gap-3">
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q3" value="3" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Có, tôi thích kiểm tra từng trường hợp biên và ghi lại kết quả.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q3" value="2" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Có, nếu công việc đòi hỏi và có người kiểm tra cùng.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q3" value="1" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Thỉnh thoảng, tôi thường muốn xong nhanh hơn.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q3" value="0" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Không, tôi không thích các công việc lặp đi lặp lại để kiểm tra.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bg-[#0b0f19] border border-[#00f3ff]/25 rounded-xl p-5 sm:p-6 space-y-4">
+            <legend class="font-mono text-xs text-[#00f3ff] uppercase tracking-wider px-2">Câu 4 · Học tập dài hạn</legend>
+            <p class="font-display text-base sm:text-lg font-semibold text-[#f1f5f9]">
+              Bạn có sẵn sàng học liên tục, cập nhật công nghệ mới trong suốt nhiều năm để theo kịp ngành bán dẫn không?
+            </p>
+            <div class="grid gap-3">
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q4" value="3" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Có, tôi đã có kế hoạch tự học và theo dõi tài liệu chuyên ngành.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q4" value="2" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Có, nhưng tôi cần lộ trình rõ ràng từ trường hoặc người hướng dẫn.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q4" value="1" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Chưa chắc, tôi muốn thử một vài ngành khác trước.</span>
+              </label>
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-lg bg-[#131b2e] border border-[#00f3ff]/25 text-sm text-[#94a3b8]">
+                <input type="radio" name="q4" value="0" class="option-input mt-0.5 accent-[#00f3ff]">
+                <span>Không, tôi muốn công việc ít thay đổi kiến thức.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00f3ff] text-[#0b0f19] font-semibold text-sm hover:bg-[#33f6ff] transition-colors">
+              Chấm điểm
+            </button>
+            <button type="button" id="reset-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0b0f19] border border-[#00f3ff]/50 text-[#00f3ff] font-semibold text-sm hover:bg-[#00f3ff]/10 transition-colors">
+              Làm lại
+            </button>
+            <p id="form-error" class="hidden text-sm text-[#f87171] font-medium">Vui lòng trả lời đủ 4 câu hỏi trước khi chấm điểm.</p>
+          </div>
+        </form>
+
+        <div id="result" class="hidden neon-card rounded-xl p-6 sm:p-8 space-y-5" role="status" aria-live="polite">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#00f3ff]">Kết quả của bạn</span>
+              <h2 id="result-level" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9] mt-1"></h2>
+            </div>
+            <div class="font-mono text-3xl font-bold text-[#00f3ff] tabular-nums">
+              <span id="result-score">0</span><span class="text-lg text-[#94a3b8]"> / 12</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#0b0f19] overflow-hidden border border-[#00f3ff]/20">
+            <div id="result-bar" class="progress-fill h-full bg-[#00f3ff] rounded-full" style="width: 0%;"></div>
+          </div>
+          <p id="result-desc" class="text-[#94a3b8] text-sm sm:text-base leading-relaxed"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="refs-heading" class="space-y-6">
+        <div>
+          <h2 id="refs-heading" class="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
+            Tài liệu tham khảo
+          </h2>
+          <p class="text-sm text-[#94a3b8] mt-1">
+            Nguồn trích dẫn theo chuẩn IEEE, phục vụ việc tìm hiểu thị trường và mức lương ngành vi mạch.
+          </p>
+        </div>
+
+        <ol class="neon-card rounded-2xl p-6 sm:p-8 space-y-5 list-none">
+          <li class="flex gap-4 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+            <span class="font-mono text-[#00f3ff] shrink-0">[1]</span>
+            <span>Thủ tướng Chính phủ, "Quyết định phê duyệt Chiến lược phát triển ngành công nghiệp bán dẫn Việt Nam đến năm 2030," Chính phủ Việt Nam, Hà Nội, 2024. [Online]. Available: https://chinhphu.vn</span>
+          </li>
+          <li class="flex gap-4 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+            <span class="font-mono text-[#00f3ff] shrink-0">[2]</span>
+            <span>Semiconductor Industry Association and Oxford Economics, "Chip Industry Workforce Report," SIA, Washington, D.C., 2023. [Online]. Available: https://www.semiconductors.org</span>
+          </li>
+          <li class="flex gap-4 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+            <span class="font-mono text-[#00f3ff] shrink-0">[3]</span>
+            <span>U.S. Bureau of Labor Statistics, "Electrical and Electronics Engineers," in Occupational Outlook Handbook, Washington, D.C., 2026. [Online]. Available: https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm</span>
+          </li>
+          <li class="flex gap-4 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+            <span class="font-mono text-[#00f3ff] shrink-0">[4]</span>
+            <span>Marvell Technology, "Marvell expands engineering presence in Vietnam," Press release, Santa Clara, CA, 2025. [Online]. Available: https://www.marvell.com/company/newsroom.html</span>
+          </li>
+          <li class="flex gap-4 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+            <span class="font-mono text-[#00f3ff] shrink-0">[5]</span>
+            <span>Semiconductor Industry Association, "State of the U.S. Semiconductor Industry," SIA, Washington, D.C., 2025. [Online]. Available: https://www.semiconductors.org/resources/</span>
+          </li>
+          <li class="flex gap-4 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+            <span class="font-mono text-[#00f3ff] shrink-0">[6]</span>
+            <span>IEEE Spectrum, "Semiconductor talent shortage and workforce outlook," IEEE, New York, NY, 2026. [Online]. Available: https://spectrum.ieee.org</span>
+          </li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-[#00f3ff]/20 bg-[#0b0f19]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+      <p class="text-sm text-[#94a3b8]">
+        Sản phẩm số Nhóm 05 - Lớp 26CT111 - Khoa CNTT Đại học Lạc Hồng | GVHD: ThS. Nguyễn Minh Phúc
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose = document.getElementById('icon-close');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        });
+      }
+
+      var form = document.getElementById('quiz-form');
+      var result = document.getElementById('result');
+      var errorMsg = document.getElementById('form-error');
+      var resetBtn = document.getElementById('reset-btn');
+      var levelEl = document.getElementById('result-level');
+      var scoreEl = document.getElementById('result-score');
+      var barEl = document.getElementById('result-bar');
+      var descEl = document.getElementById('result-desc');
+
+      var levels = [
+        { min: 10, title: 'Rất phù hợp', desc: 'Bạn có nền tảng tư duy số, thái độ kiểm thử và tinh thần học tập lâu dài rất tốt. Hãy bắt đầu với Verilog/SystemVerilog và một dự án mô phỏng nhỏ.' },
+        { min: 7, title: 'Phù hợp', desc: 'Bạn có tiềm năng tốt. Nên củng cố mạch số và thực hành viết testbench, đồng thời tham khảo lộ trình môn học tại LHU.' },
+        { min: 4, title: 'Cần cân nhắc thêm', desc: 'Bạn có thể học được nhưng cần thực hành nhiều hơn. Hãy thử làm bài tập mạch số cơ bản để kiểm tra mức độ yêu thích trước khi quyết định.' },
+        { min: 0, title: 'Chưa phù hợp hiện tại', desc: 'Nghề thiết kế chip đòi hỏi tư duy logic và kiên nhẫn cao. Bạn nên khám phá thêm các hướng như phần mềm, mạng hoặc dữ liệu để tìm lựa chọn phù hợp hơn.' }
+      ];
+
+      function syncSelected() {
+        var labels = form.querySelectorAll('.option-label');
+        labels.forEach(function (label) {
+          var input = label.querySelector('input');
+          label.classList.toggle('is-selected', input.checked);
+        });
+      }
+
+      form.addEventListener('change', syncSelected);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var total = 0;
+        var answered = 0;
+        for (var i = 1; i <= 4; i++) {
+          var checked = form.querySelector('input[name="q' + i + '"]:checked');
+          if (checked) {
+            answered++;
+            total += parseInt(checked.value, 10);
+          }
+        }
+        if (answered < 4) {
+          errorMsg.classList.remove('hidden');
+          result.classList.add('hidden');
+          return;
+        }
+        errorMsg.classList.add('hidden');
+
+        var level = levels.find(function (l) { return total >= l.min; });
+        levelEl.textContent = level.title;
+        scoreEl.textContent = total;
+        barEl.style.width = (total / 12 * 100) + '%';
+        descEl.textContent = level.desc;
+        result.classList.remove('hidden');
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        syncSelected();
+        result.classList.add('hidden');
+        errorMsg.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
